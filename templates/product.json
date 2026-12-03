@@ -1,0 +1,33 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": { "type": "vendor" },
+        "title": { "type": "title" },
+        "price": { "type": "price", "settings": { "loan_text": "ショッピングローン 24回払いまで分割手数料無料" } },
+        "condition": { "type": "condition" },
+        "buy": { "type": "buy_buttons", "settings": { "show_dynamic_checkout": true, "pickup_label": "店舗取り寄せを申し込む", "contact_label": "この商品について問い合わせる" } },
+        "guide": { "type": "guide", "settings": { "label_1": "送料・配送", "label_2": "お支払い", "label_3": "返品" } },
+        "spec": { "type": "spec" },
+        "desc": { "type": "description", "settings": { "open": true } },
+        "ship": { "type": "collapsible", "settings": { "heading": "配送・返品について", "content": "<p>全国送料無料。ご注文確認後、通常2〜3営業日以内に発送いたします。</p>" } }
+      },
+      "block_order": ["vendor", "title", "price", "condition", "buy", "guide", "spec", "desc", "ship"],
+      "settings": { "rank_scale": "N,S,SA,A,AB,B,BC,C" }
+    },
+    "related": { "type": "product-recommendations", "settings": { "title": "RELATED ITEMS", "limit": 8, "intent": "related" } },
+    "features": {
+      "type": "features",
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "icon": "shield", "title": "安心の品質", "text": "経験豊富な鑑定士が一点ずつ真贋・状態を確認しています。" } },
+        "f2": { "type": "feature", "settings": { "icon": "card", "title": "ショッピングローン", "text": "クレジットカードがなくても分割払いが可能です。" } },
+        "f3": { "type": "feature", "settings": { "icon": "truck", "title": "送料無料", "text": "オンラインストアの商品はすべて送料無料でお届けします。" } },
+        "f4": { "type": "feature", "settings": { "icon": "store", "title": "店舗取り寄せ", "text": "気になる商品は店舗に取り寄せて実物をご確認いただけます。" } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4"],
+      "settings": { "title": "ONLINE STORE SERVICE", "columns": 4 }
+    }
+  },
+  "order": ["main", "related", "features"]
+}

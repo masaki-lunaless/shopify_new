@@ -1,0 +1,62 @@
+<section class="section section--plain">
+  <div class="page-width reveal">
+    {% render 'sec-head', title: section.settings.title, lead: section.settings.lead %}
+    <div class="brand-grid" style="--cols: {{ section.settings.columns }}">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign url = block.settings.link
+          if url == blank and block.settings.collection != blank
+            assign url = block.settings.collection.url
+          endif
+          if url == blank
+            assign url = block.settings.name | url_for_vendor
+          endif
+        -%}
+        <a class="brand-grid__item" href="{{ url }}" {{ block.shopify_attributes }}>
+          {%- if block.settings.logo -%}
+            {{ block.settings.logo | image_url: width: 300 | image_tag: alt: block.settings.name, loading: 'lazy' }}
+          {%- else -%}
+            <span class="brand-grid__name">{{ block.settings.name }}{%- if block.settings.name_ja != blank -%}<span class="brand-grid__sub">{{ block.settings.name_ja }}</span>{%- endif -%}</span>
+          {%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+    {% render 'view-all', url: section.settings.view_all_url, label: section.settings.view_all_label %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand grid",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "FEATURE BRANDS" },
+    { "type": "text", "id": "lead", "label": "Lead", "default": "取扱いブランド" },
+    { "type": "range", "id": "columns", "label": "Columns (PC)", "min": 3, "max": 6, "step": 1, "default": 5 },
+    { "type": "text", "id": "view_all_label", "label": "View all label", "default": "ALL BRANDS" },
+    { "type": "url", "id": "view_all_url", "label": "View all link" }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Brand name (= product vendor)", "default": "BRAND" },
+        { "type": "text", "id": "name_ja", "label": "Brand name (JA)" },
+        { "type": "image_picker", "id": "logo", "label": "Logo (optional)" },
+        { "type": "collection", "id": "collection", "label": "Collection (optional)" },
+        { "type": "url", "id": "link", "label": "Custom link (optional)" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Brand grid",
+    "blocks": [
+      { "type": "brand", "settings": { "name": "HERMES", "name_ja": "エルメス" } },
+      { "type": "brand", "settings": { "name": "LOUIS VUITTON", "name_ja": "ルイ・ヴィトン" } },
+      { "type": "brand", "settings": { "name": "CHANEL", "name_ja": "シャネル" } },
+      { "type": "brand", "settings": { "name": "ROLEX", "name_ja": "ロレックス" } },
+      { "type": "brand", "settings": { "name": "CARTIER", "name_ja": "カルティエ" } }
+    ]
+  }]
+}
+{% endschema %}

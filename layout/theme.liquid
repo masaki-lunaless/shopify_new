@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_text }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {% render 'meta-tags' %}
+
+    {{ settings.type_heading_font | font_face: font_display: 'swap' }}
+    {{ settings.type_body_font | font_face: font_display: 'swap' }}
+    {%- assign body_bold = settings.type_body_font | font_modify: 'weight', 'bold' -%}
+    {{ body_bold | font_face: font_display: 'swap' }}
+
+    {%- style -%}
+      :root {
+        --color-primary: {{ settings.color_primary }};
+        --color-primary-dark: {{ settings.color_primary_dark }};
+        --color-bg: {{ settings.color_bg }};
+        --color-bg-tone: {{ settings.color_bg_tone }};
+        --color-bg-light: {{ settings.color_bg_light }};
+        --color-text: {{ settings.color_text }};
+        --color-text-sub: {{ settings.color_text | color_modify: 'alpha', 0.55 }};
+        --color-border: {{ settings.color_text | color_modify: 'alpha', 0.16 }};
+        --color-sale: {{ settings.color_sale }};
+        --color-new: {{ settings.color_new }};
+        --font-heading: {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+        --font-heading-weight: {{ settings.type_heading_font.weight }};
+        --font-body: {{ settings.type_body_font.family }}, "Hiragino Kaku Gothic ProN", "Noto Sans JP", {{ settings.type_body_font.fallback_families }};
+        --page-width: {{ settings.page_width }}px;
+      }
+    {%- endstyle -%}
+
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    <script>
+      window.routes = {
+        root: {{ routes.root_url | append: '/' | replace: '//', '/' | json }},
+        cart_add_url: {{ routes.cart_add_url | json }},
+        search_url: {{ routes.search_url | json }}
+      };
+    </script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name | handle }}">
+    <a class="skip-link visually-hidden" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+  </body>
+</html>

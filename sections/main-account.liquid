@@ -1,0 +1,22 @@
+<div class="page-width" style="padding-bottom:var(--s6)">
+  <h1 class="page-ttl">{{ 'customer.account' | t }}</h1>
+  <p style="text-align:center;margin-bottom:var(--s4)">{{ customer.name }} / <a href="{{ routes.account_logout_url }}" style="text-decoration:underline">{{ 'customer.logout' | t }}</a> / <a href="{{ routes.account_addresses_url }}" style="text-decoration:underline">{{ 'customer.addresses' | t }}</a></p>
+  {%- paginate customer.orders by 20 -%}
+    {%- if customer.orders.size > 0 -%}
+      <table class="spec">
+        <thead><tr><th>{{ 'customer.order' | t }}</th><th>{{ 'customer.date' | t }}</th><th>{{ 'customer.status' | t }}</th><th>{{ 'cart.total' | t }}</th></tr></thead>
+        <tbody>
+          {%- for order in customer.orders -%}
+            <tr><td><a href="{{ order.customer_url }}" style="text-decoration:underline">{{ order.name }}</a></td><td>{{ order.created_at | date: '%Y.%m.%d' }}</td><td>{{ order.fulfillment_status_label }}</td><td>{{ order.total_price | money_without_trailing_zeros }}</td></tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    {%- else -%}
+      <p class="empty">{{ 'customer.no_orders' | t }}</p>
+    {%- endif -%}
+    {% render 'pagination', paginate: paginate %}
+  {%- endpaginate -%}
+</div>
+{% schema %}
+{ "name": "Account", "settings": [] }
+{% endschema %}

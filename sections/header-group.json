@@ -1,0 +1,18 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": {
+        "a1": { "type": "announcement", "settings": { "text": "全品送料無料・ショッピングローン24回払いまで分割手数料無料", "link": "" } }
+      },
+      "block_order": ["a1"]
+    },
+    "header": {
+      "type": "header",
+      "settings": { "menu": "main-menu", "logo_height": 32, "search_placeholder": "ブランド名・商品名・型番で検索" }
+    }
+  },
+  "order": ["announcement", "header"]
+}

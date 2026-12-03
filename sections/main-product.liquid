@@ -1,0 +1,265 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign condition = product.metafields.custom.condition_rank.value
+  assign ranks = section.settings.rank_scale | split: ','
+  assign media_count = product.media.size
+-%}
+<div class="page-width">
+  {% render 'breadcrumb' %}
+
+  <div class="pdp" data-product-form>
+    {%- comment -%} ---------- Gallery ---------- {%- endcomment -%}
+    <div class="gallery" data-gallery>
+      <div class="gallery__main">
+        <div class="gallery__track">
+          {%- for media in product.media -%}
+            <div class="gallery__slide">
+              {%- case media.media_type -%}
+                {%- when 'image' -%}
+                  {%- if forloop.first -%}{%- assign load = 'eager' -%}{%- else -%}{%- assign load = 'lazy' -%}{%- endif -%}
+                  {{ media | image_url: width: 1400 | image_tag: loading: load, widths: '600, 900, 1200, 1400', sizes: '(min-width: 990px) 55vw, 100vw', alt: media.alt | default: product.title }}
+                {%- when 'video' -%}
+                  {{ media | video_tag: controls: true, muted: true, playsinline: true }}
+                {%- when 'external_video' -%}
+                  {{ media | external_video_tag }}
+                {%- else -%}
+                  {{ media | media_tag }}
+              {%- endcase -%}
+            </div>
+          {%- else -%}
+            <div class="gallery__slide">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+          {%- endfor -%}
+        </div>
+        {%- if media_count > 1 -%}<span class="gallery__counter">1 / {{ media_count }}</span>{%- endif -%}
+      </div>
+      {%- if media_count > 1 -%}
+        <div class="gallery__thumbs">
+          {%- for media in product.media -%}
+            <button type="button" class="gallery__thumb{% if forloop.first %} is-active{% endif %}" aria-label="{{ forloop.index }}">
+              {{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} ---------- Info ---------- {%- endcomment -%}
+    <div class="pdp__info">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'vendor' -%}
+            {%- if product.vendor != blank -%}
+              <p class="pdp__vendor" {{ block.shopify_attributes }}><a href="{{ product.vendor | url_for_vendor }}">{{ product.vendor }}</a></p>
+            {%- endif -%}
+
+          {%- when 'title' -%}
+            <div {{ block.shopify_attributes }}>
+              <h1 class="pdp__ttl">{{ product.title }}</h1>
+              {%- if current_variant.sku != blank -%}<p class="pdp__sku">{{ 'products.sku' | t }}: {{ current_variant.sku }}</p>{%- endif -%}
+            </div>
+
+          {%- when 'price' -%}
+            <div class="pdp__price" {{ block.shopify_attributes }}>
+              {% render 'price', product: product, variant: current_variant %}
+              {%- if block.settings.loan_text != blank -%}<p class="pdp__loan">{{ block.settings.loan_text }}</p>{%- endif -%}
+            </div>
+
+          {%- when 'condition' -%}
+            {%- if condition != blank -%}
+              <div {{ block.shopify_attributes }}>
+                <div class="rank-box">
+                  <span class="rank-box__label">RANK</span>
+                  <span class="rank-scale">
+                    {%- for r in ranks -%}
+                      {%- assign r_s = r | strip -%}
+                      <span{% if r_s == condition %} class="is-active"{% endif %}>{{ r_s }}</span>
+                    {%- endfor -%}
+                  </span>
+                  {%- if block.settings.guide_url != blank -%}
+                    <a href="{{ block.settings.guide_url }}" style="margin-left:auto;text-decoration:underline;font-size:11px">{{ 'products.rank_guide' | t }}</a>
+                  {%- endif -%}
+                </div>
+                {%- assign cond_note = product.metafields.custom.condition_note.value -%}
+                {%- if cond_note != blank -%}<p class="pdp__note" style="margin-top:8px">{{ cond_note }}</p>{%- endif -%}
+              </div>
+            {%- endif -%}
+
+          {%- when 'buy_buttons' -%}
+            <div {{ block.shopify_attributes }}>
+              {%- form 'product', product, class: 'pdp__actions' -%}
+                <input type="hidden" name="id" value="{{ current_variant.id }}">
+                {%- unless product.has_only_default_variant -%}
+                  {%- for option in product.options_with_values -%}
+                    <div class="variant-select">
+                      <label for="Option-{{ section.id }}-{{ forloop.index0 }}">{{ option.name }}</label>
+                      <select id="Option-{{ section.id }}-{{ forloop.index0 }}" data-option-index="{{ forloop.index0 }}">
+                        {%- for value in option.values -%}
+                          <option value="{{ value | escape }}"{% if option.selected_value == value %} selected{% endif %}>{{ value }}</option>
+                        {%- endfor -%}
+                      </select>
+                    </div>
+                  {%- endfor -%}
+                  <script type="application/json" data-variants>
+                    [{%- for v in product.variants -%}{"id":{{ v.id }},"price":{{ v.price }},"available":{{ v.available }},"options":{{ v.options | json }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]
+                  </script>
+                {%- endunless -%}
+                <div class="pdp__actions-row">
+                  <button type="submit" name="add" class="btn btn--block" data-add-button data-label-add="{{ 'products.add_to_cart' | t }}" data-label-sold="{{ 'products.sold_out' | t }}"{% unless current_variant.available %} disabled{% endunless %}>
+                    {%- if current_variant.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+                  </button>
+                  {%- if settings.enable_favorites -%}
+                    <button type="button" class="pdp__fav" data-fav="{{ product.handle }}" aria-pressed="false" aria-label="{{ 'products.favorite' | t }}">{% render 'icon', name: 'heart' %}</button>
+                  {%- endif -%}
+                </div>
+                {%- if block.settings.show_dynamic_checkout -%}{{ form | payment_button }}{%- endif -%}
+                {%- if block.settings.pickup_url != blank -%}
+                  <a class="btn btn--outline btn--block" href="{{ block.settings.pickup_url }}{% if block.settings.pickup_url contains '?' %}&{% else %}?{% endif %}item={{ product.handle | url_encode }}">
+                    {% render 'icon', name: 'store', class: 'icon--sm' %}{{ block.settings.pickup_label }}
+                  </a>
+                {%- endif -%}
+                {%- if block.settings.contact_url != blank -%}
+                  <a class="btn btn--outline btn--block" href="{{ block.settings.contact_url }}{% if block.settings.contact_url contains '?' %}&{% else %}?{% endif %}item={{ product.handle | url_encode }}">
+                    {% render 'icon', name: 'chat', class: 'icon--sm' %}{{ block.settings.contact_label }}
+                  </a>
+                {%- endif -%}
+                {%- if current_variant.available and current_variant.inventory_management == 'shopify' and current_variant.inventory_quantity == 1 -%}
+                  <p class="pdp__stock">{{ 'products.one_of_a_kind' | t }}</p>
+                {%- endif -%}
+              {%- endform -%}
+            </div>
+
+          {%- when 'spec' -%}
+            {%- liquid
+              assign mf = product.metafields.custom
+              assign rows = 'brand,model,model_number,material,color,size,accessories,serial_note' | split: ','
+            -%}
+            <div {{ block.shopify_attributes }}>
+              <table class="spec">
+                <tbody>
+                  {%- if product.vendor != blank -%}<tr><th>{{ 'products.spec.brand' | t }}</th><td>{{ product.vendor }}</td></tr>{%- endif -%}
+                  {%- for key in rows offset: 1 -%}
+                    {%- assign val = mf[key].value -%}
+                    {%- if val != blank -%}
+                      {%- assign label_key = 'products.spec.' | append: key -%}
+                      <tr><th>{{ label_key | t }}</th><td>{% if val.first %}{{ val | join: ' / ' }}{% else %}{{ val }}{% endif %}</td></tr>
+                    {%- endif -%}
+                  {%- endfor -%}
+                  {%- if condition != blank -%}<tr><th>{{ 'products.spec.condition' | t }}</th><td>{{ condition }}</td></tr>{%- endif -%}
+                  {%- if current_variant.sku != blank -%}<tr><th>{{ 'products.sku' | t }}</th><td>{{ current_variant.sku }}</td></tr>{%- endif -%}
+                </tbody>
+              </table>
+            </div>
+
+          {%- when 'description' -%}
+            {%- if product.description != blank -%}
+              <div class="pdp__tabs" {{ block.shopify_attributes }}>
+                <details class="acc"{% if block.settings.open %} open{% endif %}>
+                  <summary>{{ 'products.description' | t }}</summary>
+                  <div class="acc__body rte">{{ product.description }}</div>
+                </details>
+              </div>
+            {%- endif -%}
+
+          {%- when 'collapsible' -%}
+            <div class="pdp__tabs" {{ block.shopify_attributes }}>
+              <details class="acc">
+                <summary>{{ block.settings.heading }}</summary>
+                <div class="acc__body rte">
+                  {{ block.settings.content }}
+                  {%- if block.settings.page != blank -%}{{ block.settings.page.content }}{%- endif -%}
+                </div>
+              </details>
+            </div>
+
+          {%- when 'guide' -%}
+            <div class="pdp__guide" {{ block.shopify_attributes }}>
+              {%- if block.settings.url_1 != blank -%}<a href="{{ block.settings.url_1 }}">{% render 'icon', name: 'truck' %}{{ block.settings.label_1 }}</a>{%- endif -%}
+              {%- if block.settings.url_2 != blank -%}<a href="{{ block.settings.url_2 }}">{% render 'icon', name: 'card' %}{{ block.settings.label_2 }}</a>{%- endif -%}
+              {%- if block.settings.url_3 != blank -%}<a href="{{ block.settings.url_3 }}">{% render 'icon', name: 'return' %}{{ block.settings.label_3 }}</a>{%- endif -%}
+            </div>
+
+          {%- when 'text' -%}
+            <div class="rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+
+          {%- when '@app' -%}
+            {% render block %}
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{%- comment -%} SP sticky buy bar {%- endcomment -%}
+<div class="buybar" aria-hidden="true">
+  {% render 'price', product: product, variant: current_variant, show_drop: false %}
+  <button type="button" class="btn" onclick="document.querySelector('[data-add-button]').click()" tabindex="-1"{% unless current_variant.available %} disabled{% endunless %}>
+    {%- if current_variant.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+  </button>
+</div>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "url": {{ request.origin | append: product.url | json }},
+    {%- if product.featured_media -%}"image": [{{ product.featured_media | image_url: width: 1200 | prepend: 'https:' | json }}],{%- endif -%}
+    "description": {{ product.description | strip_html | truncate: 500 | json }},
+    {%- if current_variant.sku != blank -%}"sku": {{ current_variant.sku | json }},{%- endif -%}
+    "brand": { "@type": "Brand", "name": {{ product.vendor | json }} },
+    "itemCondition": "https://schema.org/UsedCondition",
+    "offers": {
+      "@type": "Offer",
+      "price": {{ current_variant.price | divided_by: 100.0 | json }},
+      "priceCurrency": {{ cart.currency.iso_code | json }},
+      "availability": "https://schema.org/{% if current_variant.available %}InStock{% else %}SoldOut{% endif %}",
+      "url": {{ request.origin | append: product.url | json }}
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Product information",
+  "settings": [
+    { "type": "text", "id": "rank_scale", "label": "Condition rank scale (comma separated)", "default": "N,S,SA,A,AB,B,BC,C",
+      "info": "Product metafield custom.condition_rank must match one of these." }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "vendor", "name": "Vendor (brand)", "limit": 1 },
+    { "type": "title", "name": "Title", "limit": 1 },
+    { "type": "price", "name": "Price", "limit": 1,
+      "settings": [{ "type": "text", "id": "loan_text", "label": "Loan note", "default": "ショッピングローン 24回払いまで分割手数料無料" }] },
+    { "type": "condition", "name": "Condition rank", "limit": 1,
+      "settings": [{ "type": "url", "id": "guide_url", "label": "Rank guide link" }] },
+    { "type": "buy_buttons", "name": "Buy buttons", "limit": 1,
+      "settings": [
+        { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout", "default": true },
+        { "type": "text", "id": "pickup_label", "label": "Store pickup button label", "default": "店舗取り寄せを申し込む" },
+        { "type": "url", "id": "pickup_url", "label": "Store pickup form page" },
+        { "type": "text", "id": "contact_label", "label": "Inquiry button label", "default": "この商品について問い合わせる" },
+        { "type": "url", "id": "contact_url", "label": "Inquiry page" }
+      ] },
+    { "type": "spec", "name": "Spec table", "limit": 1 },
+    { "type": "description", "name": "Description", "limit": 1,
+      "settings": [{ "type": "checkbox", "id": "open", "label": "Open by default", "default": true }] },
+    { "type": "collapsible", "name": "Collapsible tab",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "配送・返品について" },
+        { "type": "richtext", "id": "content", "label": "Content" },
+        { "type": "page", "id": "page", "label": "Page content" }
+      ] },
+    { "type": "guide", "name": "Guide links", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label_1", "label": "Label 1", "default": "送料・配送" },
+        { "type": "url", "id": "url_1", "label": "Link 1" },
+        { "type": "text", "id": "label_2", "label": "Label 2", "default": "お支払い" },
+        { "type": "url", "id": "url_2", "label": "Link 2" },
+        { "type": "text", "id": "label_3", "label": "Label 3", "default": "返品" },
+        { "type": "url", "id": "url_3", "label": "Link 3" }
+      ] },
+    { "type": "text", "name": "Text", "settings": [{ "type": "richtext", "id": "text", "label": "Text" }] }
+  ]
+}
+{% endschema %}

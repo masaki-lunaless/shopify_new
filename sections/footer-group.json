@@ -1,0 +1,17 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "m1": { "type": "menu", "settings": { "title": "SHOPPING", "menu": "footer" } },
+        "m2": { "type": "menu", "settings": { "title": "GUIDE", "menu": "footer" } },
+        "m3": { "type": "menu", "settings": { "title": "COMPANY", "menu": "footer" } }
+      },
+      "block_order": ["m1", "m2", "m3"],
+      "settings": { "show_newsletter": true, "show_payment": true }
+    }
+  },
+  "order": ["footer"]
+}

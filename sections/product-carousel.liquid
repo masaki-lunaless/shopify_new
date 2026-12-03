@@ -1,0 +1,65 @@
+{%- liquid
+  assign coll = section.settings.collection
+  assign limit = section.settings.limit
+  assign tone = ' section--plain'
+  if section.settings.background == 'tone'
+    assign tone = ' section--tone'
+  elsif section.settings.background == 'dark'
+    assign tone = ' section--dark'
+  endif
+-%}
+<section class="section{{ tone }}">
+  <div class="page-width reveal">
+    {% render 'sec-head', title: section.settings.title, lead: section.settings.lead %}
+
+    {%- if section.settings.layout == 'grid' -%}
+      <div class="product-grid" style="--cols: {{ section.settings.columns }}">
+        {%- if coll != blank and coll.products_count > 0 -%}
+          {%- for product in coll.products limit: limit -%}{% render 'product-card', product: product %}{%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..section.settings.columns) -%}{% render 'product-card', product: blank %}{%- endfor -%}
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <div class="carousel{% if section.settings.columns == 5 %} carousel--5{% endif %}" data-carousel>
+        <div class="carousel__track">
+          {%- if coll != blank and coll.products_count > 0 -%}
+            {%- for product in coll.products limit: limit -%}{% render 'product-card', product: product %}{%- endfor -%}
+          {%- else -%}
+            {%- for i in (1..6) -%}{% render 'product-card', product: blank %}{%- endfor -%}
+          {%- endif -%}
+        </div>
+        <button type="button" class="carousel__arrow carousel__arrow--prev" aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow-left', class: 'icon--sm' %}</button>
+        <button type="button" class="carousel__arrow carousel__arrow--next" aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow-right', class: 'icon--sm' %}</button>
+      </div>
+    {%- endif -%}
+
+    {%- liquid
+      assign view_url = section.settings.view_all_url
+      if view_url == blank and coll != blank
+        assign view_url = coll.url
+      endif
+    -%}
+    {% render 'view-all', url: view_url, label: section.settings.view_all_label %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product carousel",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading (EN)", "default": "NEW ITEMS" },
+    { "type": "text", "id": "lead", "label": "Lead (JA)", "default": "すべて一点物 / 新着商品を毎日入荷中" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "Max products", "min": 4, "max": 24, "step": 1, "default": 12 },
+    { "type": "select", "id": "layout", "label": "Layout", "default": "carousel",
+      "options": [{ "value": "carousel", "label": "Carousel" }, { "value": "grid", "label": "Grid" }] },
+    { "type": "range", "id": "columns", "label": "Columns (PC)", "min": 4, "max": 5, "step": 1, "default": 4 },
+    { "type": "select", "id": "background", "label": "Background", "default": "none",
+      "options": [{ "value": "none", "label": "White" }, { "value": "tone", "label": "Light tone" }, { "value": "dark", "label": "Beige" }] },
+    { "type": "text", "id": "view_all_label", "label": "View all label", "default": "VIEW ALL" },
+    { "type": "url", "id": "view_all_url", "label": "View all link (defaults to collection)" }
+  ],
+  "presets": [{ "name": "Product carousel" }]
+}
+{% endschema %}

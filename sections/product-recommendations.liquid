@@ -1,0 +1,39 @@
+<section class="section section--plain" data-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent={{ section.settings.intent }}">
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <div class="page-width">
+      {% render 'sec-head', title: section.settings.title, lead: section.settings.lead %}
+      <div class="carousel" data-carousel>
+        <div class="carousel__track">
+          {%- for product in recommendations.products -%}{% render 'product-card', product: product %}{%- endfor -%}
+        </div>
+        <button type="button" class="carousel__arrow carousel__arrow--prev" aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow-left', class: 'icon--sm' %}</button>
+        <button type="button" class="carousel__arrow carousel__arrow--next" aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow-right', class: 'icon--sm' %}</button>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+<script>
+  (function () {
+    var el = document.currentScript.previousElementSibling;
+    if (!el || el.children.length) return;
+    fetch(el.dataset.url).then(function (r) { return r.text(); }).then(function (t) {
+      var d = document.createElement('div'); d.innerHTML = t;
+      var n = d.querySelector('[data-recommendations]');
+      if (n && n.innerHTML.trim()) {
+        el.innerHTML = n.innerHTML;
+        el.dispatchEvent(new CustomEvent('shopify:section:load', { bubbles: true }));
+      }
+    });
+  })();
+</script>
+{% schema %}
+{
+  "name": "Related products",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "RELATED ITEMS" },
+    { "type": "text", "id": "lead", "label": "Lead", "default": "この商品をチェックした人はこちらもチェック" },
+    { "type": "range", "id": "limit", "label": "Products", "min": 4, "max": 10, "step": 1, "default": 8 },
+    { "type": "select", "id": "intent", "label": "Type", "default": "related", "options": [{ "value": "related", "label": "Related" }, { "value": "complementary", "label": "Complementary" }] }
+  ]
+}
+{% endschema %}

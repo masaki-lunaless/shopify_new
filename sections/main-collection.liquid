@@ -1,0 +1,46 @@
+{%- liquid
+  assign per_page = section.settings.per_page
+-%}
+{%- paginate collection.products by per_page -%}
+<div class="page-width">
+  {% render 'breadcrumb' %}
+  <div class="coll-hero">
+    <h1 class="coll-hero__ttl">{{ collection.title }}</h1>
+    <p class="coll-hero__count">{{ 'collections.count' | t: count: collection.products_count }}</p>
+    {%- if collection.description != blank and section.settings.show_description -%}
+      <div class="coll-hero__desc rte">{{ collection.description }}</div>
+    {%- endif -%}
+  </div>
+
+  <div class="coll">
+    {% render 'facets', results: collection, sort_by: collection.sort_by, default_sort: collection.default_sort_by, url: collection.url %}
+
+    <div>
+      {% render 'toolbar', results: collection, sort_by: collection.sort_by, default_sort: collection.default_sort_by %}
+      {% render 'active-filters', results: collection, clear_url: collection.url %}
+      {%- if collection.products.size > 0 -%}
+        <div class="product-grid" style="--cols: {{ section.settings.columns }}">
+          {%- for product in collection.products -%}
+            {%- if forloop.index <= 4 -%}{%- assign lazy = false -%}{%- else -%}{%- assign lazy = true -%}{%- endif -%}
+            {% render 'product-card', product: product, lazy: lazy %}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <div class="empty"><p>{{ 'collections.empty' | t }}</p><a class="btn btn--outline" href="{{ collection.url }}">{{ 'collections.clear' | t }}</a></div>
+      {%- endif -%}
+      {% render 'pagination', paginate: paginate %}
+    </div>
+  </div>
+</div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Product grid",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 12, "max": 48, "step": 4, "default": 40 },
+    { "type": "range", "id": "columns", "label": "Columns (PC)", "min": 3, "max": 5, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true }
+  ]
+}
+{% endschema %}

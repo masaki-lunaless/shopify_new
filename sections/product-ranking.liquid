@@ -1,0 +1,58 @@
+{%- comment -%}
+  Ranking with tabs. Each block = one ranking (collection sorted manually in admin = rank order).
+{%- endcomment -%}
+<section class="section section--tone">
+  <div class="page-width reveal">
+    {% render 'sec-head', title: section.settings.title, lead: section.settings.lead %}
+    <div data-tabs>
+      {%- if section.blocks.size > 1 -%}
+        <div class="tabs" role="tablist">
+          {%- for block in section.blocks -%}
+            <button type="button" class="tabs__btn" role="tab" id="Tab-{{ block.id }}" aria-controls="Panel-{{ block.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.label }}</button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        {%- assign coll = block.settings.collection -%}
+        <div class="tabs__panel" role="tabpanel" id="Panel-{{ block.id }}" aria-labelledby="Tab-{{ block.id }}"{% unless forloop.first %} hidden{% endunless %}>
+          <div class="carousel carousel--5" data-carousel>
+            <div class="carousel__track">
+              {%- if coll != blank and coll.products_count > 0 -%}
+                {%- for product in coll.products limit: section.settings.limit -%}
+                  {% render 'product-card', product: product, rank: forloop.index %}
+                {%- endfor -%}
+              {%- else -%}
+                {%- for i in (1..5) -%}{% render 'product-card', product: blank, rank: i %}{%- endfor -%}
+              {%- endif -%}
+            </div>
+            <button type="button" class="carousel__arrow carousel__arrow--prev" aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow-left', class: 'icon--sm' %}</button>
+            <button type="button" class="carousel__arrow carousel__arrow--next" aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow-right', class: 'icon--sm' %}</button>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product ranking",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "WEEKLY RANKING" },
+    { "type": "text", "id": "lead", "label": "Lead", "default": "週間ランキング" },
+    { "type": "range", "id": "limit", "label": "Ranks to show", "min": 3, "max": 20, "step": 1, "default": 10 }
+  ],
+  "blocks": [
+    {
+      "type": "ranking",
+      "name": "Ranking tab",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Tab label", "default": "バッグ" },
+        { "type": "collection", "id": "collection", "label": "Collection (manual sort = rank)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Product ranking", "blocks": [{ "type": "ranking", "settings": { "label": "バッグ" } }, { "type": "ranking", "settings": { "label": "時計" } }] }]
+}
+{% endschema %}

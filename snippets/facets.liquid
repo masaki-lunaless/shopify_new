@@ -1,0 +1,45 @@
+{%- comment -%}
+  Storefront filtering (Search & Discovery app). Enable filters for vendor, product type,
+  metafield custom.condition_rank, price, availability in admin.
+{%- endcomment -%}
+<aside class="facets" id="Facets" aria-label="{{ 'collections.filter' | t }}">
+  <div class="facets__head">
+    <span class="footer__ttl" style="margin:0">{{ 'collections.filter' | t }}</span>
+    <button type="button" class="header__btn" data-drawer-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </div>
+  <form action="{{ url }}" method="get">
+    {%- if terms != blank -%}
+      <input type="hidden" name="q" value="{{ terms | escape }}">
+      <input type="hidden" name="type" value="product">
+    {%- endif -%}
+    {%- if sort_by != blank -%}<input type="hidden" name="sort_by" value="{{ sort_by | escape }}">{%- endif -%}
+    {%- for filter in results.filters -%}
+      <details class="acc"{% if forloop.index <= 3 or filter.active_values.size > 0 %} open{% endif %}>
+        <summary>{{ filter.label }}</summary>
+        <div class="acc__body">
+          {%- case filter.type -%}
+            {%- when 'list', 'boolean' -%}
+              <div class="facet-list">
+                {%- for value in filter.values -%}
+                  <label>
+                    <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                    <span>{{ value.label }}</span><span class="count">({{ value.count }})</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            {%- when 'price_range' -%}
+              <div class="facet-price">
+                <input type="number" min="0" name="{{ filter.min_value.param_name }}" value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100 }}{% endif %}" placeholder="0" aria-label="min">
+                <span>–</span>
+                <input type="number" min="0" name="{{ filter.max_value.param_name }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100 }}{% endif %}" placeholder="{{ filter.range_max | divided_by: 100 }}" aria-label="max">
+              </div>
+          {%- endcase -%}
+        </div>
+      </details>
+    {%- endfor -%}
+    <div class="facets__actions">
+      <button type="submit" class="btn btn--block">{{ 'collections.apply' | t }}</button>
+      <a class="btn btn--outline btn--block" href="{{ url }}{% if terms != blank %}?type=product&q={{ terms | url_encode }}{% endif %}">{{ 'collections.clear' | t }}</a>
+    </div>
+  </form>
+</aside>

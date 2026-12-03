@@ -1,0 +1,26 @@
+{%- paginate blog.articles by 12 -%}
+<div class="page-width">
+  <h1 class="page-ttl">{{ blog.title }}</h1>
+  {%- if blog.all_tags.size > 0 -%}
+    <div class="active-filters" style="justify-content:center;margin-bottom:var(--s4)">
+      {%- for tag in blog.all_tags -%}<a href="{{ blog.url }}/tagged/{{ tag | handle }}" style="{% if current_tags contains tag %}background:#000;color:#fff{% endif %}">{{ tag }}</a>{%- endfor -%}
+    </div>
+  {%- endif -%}
+  <div class="post-grid" style="--cols: 4; padding-bottom: var(--s5)">
+    {%- for article in blog.articles -%}
+      <a class="post" href="{{ article.url }}">
+        <span class="post__media">
+          {%- if article.image -%}{{ article.image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 990px) 25vw, 50vw', alt: article.title }}{%- else -%}{{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}{%- endif -%}
+        </span>
+        <time class="post__date">{{ article.published_at | date: '%Y.%m.%d' }}</time>
+        <span class="post__ttl">{{ article.title }}</span>
+      </a>
+    {%- endfor -%}
+  </div>
+  {% render 'pagination', paginate: paginate %}
+  <div style="height:var(--s6)"></div>
+</div>
+{%- endpaginate -%}
+{% schema %}
+{ "name": "Blog", "settings": [] }
+{% endschema %}

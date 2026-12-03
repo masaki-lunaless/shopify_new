@@ -1,0 +1,154 @@
+{%- liquid
+  assign main_menu = linklists[section.settings.menu]
+  assign sub_menu = linklists[section.settings.drawer_sub_menu]
+-%}
+<header class="site-header">
+  <div class="page-width">
+    <div class="header__bar">
+      <div class="header__left">
+        <button type="button" class="header__btn header__menu-btn" data-drawer-open="MenuDrawer" aria-controls="MenuDrawer" aria-expanded="false" aria-label="{{ 'header.menu' | t }}">
+          {% render 'icon', name: 'menu' %}
+        </button>
+        <button type="button" class="header__btn" data-search-toggle aria-controls="HeaderSearch" aria-expanded="false" aria-label="{{ 'header.search' | t }}">
+          {% render 'icon', name: 'search' %}
+        </button>
+      </div>
+
+      {%- if request.page_type == 'index' -%}<h1 class="header__logo">{%- else -%}<div class="header__logo">{%- endif -%}
+        <a href="{{ routes.root_url }}">
+          {%- if section.settings.logo -%}
+            {{ section.settings.logo | image_url: width: 600 | image_tag: alt: shop.name, style: 'width:auto', height: section.settings.logo_height, widths: '200, 300, 400, 600', loading: 'eager' }}
+          {%- else -%}
+            <span class="header__logo-text">{{ shop.name }}</span>
+          {%- endif -%}
+        </a>
+      {%- if request.page_type == 'index' -%}</h1>{%- else -%}</div>{%- endif -%}
+
+      <div class="header__right">
+        {%- if shop.customer_accounts_enabled -%}
+          <a class="header__btn header__btn--hide-sp" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{{ 'header.account' | t }}">
+            {% render 'icon', name: 'account' %}
+          </a>
+        {%- endif -%}
+        {%- if settings.enable_favorites and settings.favorites_page != blank -%}
+          <a class="header__btn" href="{{ settings.favorites_page.url }}" aria-label="{{ 'products.favorites' | t }}">
+            {% render 'icon', name: 'heart' %}
+            <span class="header__count" data-fav-count hidden>0</span>
+          </a>
+        {%- endif -%}
+        <a class="header__btn" href="{{ routes.cart_url }}" aria-label="{{ 'header.cart' | t }}">
+          {% render 'icon', name: 'cart' %}
+          {%- if cart.item_count > 0 -%}<span class="header__count">{{ cart.item_count }}</span>{%- endif -%}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {%- if main_menu.links.size > 0 -%}
+    <nav class="header__nav" aria-label="{{ 'header.menu' | t }}">
+      <ul class="nav page-width">
+        {%- for link in main_menu.links -%}
+          <li class="nav__item">
+            <a class="nav__link" href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+            {%- if link.links.size > 0 -%}
+              <div class="mega">
+                <div class="mega__inner">
+                  {%- for child in link.links -%}
+                    <div class="mega__col">
+                      <a class="mega__ttl" href="{{ child.url }}">{{ child.title }}</a>
+                      {%- if child.links.size > 0 -%}
+                        <ul class="mega__list">
+                          {%- for grand in child.links -%}
+                            <li><a href="{{ grand.url }}">{{ grand.title }}</a></li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                    </div>
+                  {%- endfor -%}
+                  <a class="mega__foot" href="{{ link.url }}">{{ 'header.view_all_of' | t: title: link.title }}</a>
+                </div>
+              </div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+
+  <div class="header-search" id="HeaderSearch">
+    <div class="page-width">
+      <form action="{{ routes.search_url }}" method="get" role="search">
+        <input type="hidden" name="type" value="product">
+        <input class="field-input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ section.settings.search_placeholder }}" aria-label="{{ 'header.search' | t }}">
+        <button class="btn" type="submit">{{ 'header.search' | t }}</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+{%- comment -%} SP drawer {%- endcomment -%}
+<div class="drawer" id="MenuDrawer">
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'header.menu' | t }}">
+    <div class="drawer__head">
+      <span class="header__logo-text" style="font-size:16px">{{ shop.name }}</span>
+      <button type="button" class="header__btn" data-drawer-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div class="drawer__body">
+      <form class="drawer__search" action="{{ routes.search_url }}" method="get" role="search">
+        <input type="hidden" name="type" value="product">
+        <input class="field-input" type="search" name="q" placeholder="{{ section.settings.search_placeholder }}" aria-label="{{ 'header.search' | t }}">
+        <button class="btn" type="submit" aria-label="{{ 'header.search' | t }}">{% render 'icon', name: 'search', class: 'icon--sm' %}</button>
+      </form>
+      {%- for link in main_menu.links -%}
+        {%- if link.links.size > 0 -%}
+          <details class="acc">
+            <summary>{{ link.title }}</summary>
+            <div class="acc__body">
+              <a href="{{ link.url }}">{{ 'header.view_all_of' | t: title: link.title }}</a>
+              {%- for child in link.links -%}
+                {%- if child.links.size > 0 -%}
+                  <details class="acc">
+                    <summary>{{ child.title }}</summary>
+                    <div class="acc__body">
+                      <a href="{{ child.url }}">{{ 'header.view_all' | t }}</a>
+                      {%- for grand in child.links -%}<a href="{{ grand.url }}">{{ grand.title }}</a>{%- endfor -%}
+                    </div>
+                  </details>
+                {%- else -%}
+                  <a href="{{ child.url }}">{{ child.title }}</a>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </details>
+        {%- else -%}
+          <div class="acc"><a class="acc__link" href="{{ link.url }}">{{ link.title }}</a></div>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if sub_menu.links.size > 0 -%}
+        <div class="drawer__sub">
+          {%- for link in sub_menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- if shop.customer_accounts_enabled -%}
+        <div class="drawer__sub">
+          <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{{ 'header.account' | t }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo image" },
+    { "type": "range", "id": "logo_height", "label": "Logo height", "min": 20, "max": 60, "step": 2, "unit": "px", "default": 32 },
+    { "type": "link_list", "id": "menu", "label": "Main menu (3 levels → mega menu)", "default": "main-menu" },
+    { "type": "link_list", "id": "drawer_sub_menu", "label": "SP drawer sub links (guide, FAQ, etc.)" },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "ブランド名・商品名・型番で検索" }
+  ]
+}
+{% endschema %}

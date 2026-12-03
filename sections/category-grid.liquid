@@ -1,0 +1,71 @@
+<section class="section{% if section.settings.tone %} section--tone{% else %} section--plain{% endif %}">
+  <div class="page-width reveal">
+    {% render 'sec-head', title: section.settings.title, lead: section.settings.lead %}
+    <div class="cat-grid{% if section.settings.shape == 'square' %} cat-grid--square{% endif %}" style="--cols: {{ section.settings.columns }}">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign c = block.settings.collection
+          assign img = block.settings.image | default: c.featured_image
+          assign url = block.settings.link | default: c.url | default: '#'
+          assign name = block.settings.name | default: c.title
+        -%}
+        <a class="cat-grid__item" href="{{ url }}" {{ block.shopify_attributes }}>
+          <span class="cat-grid__media">
+            {%- if img -%}
+              {{ img | image_url: width: 400 | image_tag: alt: name, loading: 'lazy' }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </span>
+          <span class="cat-grid__name">
+            {%- if block.settings.name_en != blank -%}<span class="cat-grid__en">{{ block.settings.name_en }}</span>{%- endif -%}
+            {{ name | default: 'Category' }}
+          </span>
+        </a>
+      {%- endfor -%}
+    </div>
+    {% render 'view-all', url: section.settings.view_all_url, label: section.settings.view_all_label %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Category grid",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "CATEGORY" },
+    { "type": "text", "id": "lead", "label": "Lead", "default": "カテゴリから探す" },
+    { "type": "range", "id": "columns", "label": "Columns (PC)", "min": 3, "max": 6, "step": 1, "default": 4 },
+    { "type": "select", "id": "shape", "label": "Image shape", "default": "circle",
+      "options": [{ "value": "circle", "label": "Circle" }, { "value": "square", "label": "Square" }] },
+    { "type": "checkbox", "id": "tone", "label": "Light tone background", "default": false },
+    { "type": "text", "id": "view_all_label", "label": "View all label", "default": "VIEW ALL" },
+    { "type": "url", "id": "view_all_url", "label": "View all link" }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "name", "label": "Name (JA, overrides collection title)" },
+        { "type": "text", "id": "name_en", "label": "Name (EN)" },
+        { "type": "image_picker", "id": "image", "label": "Image (transparent PNG recommended)" },
+        { "type": "url", "id": "link", "label": "Custom link" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Category grid",
+    "blocks": [
+      { "type": "category", "settings": { "name": "バッグ", "name_en": "BAG" } },
+      { "type": "category", "settings": { "name": "財布・小物", "name_en": "WALLET" } },
+      { "type": "category", "settings": { "name": "時計", "name_en": "WATCH" } },
+      { "type": "category", "settings": { "name": "ジュエリー", "name_en": "JEWELRY" } },
+      { "type": "category", "settings": { "name": "アパレル", "name_en": "APPAREL" } },
+      { "type": "category", "settings": { "name": "シューズ", "name_en": "SHOES" } },
+      { "type": "category", "settings": { "name": "ファッション雑貨", "name_en": "ACCESSORIES" } },
+      { "type": "category", "settings": { "name": "アクセサリー", "name_en": "ACCESSORY" } }
+    ]
+  }]
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+<nav class="breadcrumb" aria-label="breadcrumb">
+  <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+  {%- case request.page_type -%}
+    {%- when 'product' -%}
+      {%- if collection -%}
+        <span aria-hidden="true">/</span><a href="{{ collection.url }}">{{ collection.title }}</a>
+      {%- elsif product.vendor != blank -%}
+        <span aria-hidden="true">/</span><a href="{{ product.vendor | url_for_vendor }}">{{ product.vendor }}</a>
+      {%- endif -%}
+      <span aria-hidden="true">/</span><span>{{ product.title | truncate: 40 }}</span>
+    {%- when 'collection' -%}
+      <span aria-hidden="true">/</span><span>{{ collection.title }}</span>
+    {%- when 'article' -%}
+      <span aria-hidden="true">/</span><a href="{{ blog.url }}">{{ blog.title }}</a>
+      <span aria-hidden="true">/</span><span>{{ article.title | truncate: 40 }}</span>
+    {%- else -%}
+      <span aria-hidden="true">/</span><span>{{ page_title }}</span>
+  {%- endcase -%}
+</nav>

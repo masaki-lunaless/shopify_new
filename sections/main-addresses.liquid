@@ -1,0 +1,30 @@
+<div class="page-width article">
+  <h1 class="page-ttl">{{ 'customer.addresses' | t }}</h1>
+  {%- paginate customer.addresses by 10 -%}
+    {%- for address in customer.addresses -%}
+      <div class="rte" style="padding:16px 0;border-bottom:1px solid var(--color-border)">
+        {{ address | format_address }}
+        {%- form 'customer_address', address -%}
+          <input type="hidden" name="_method" value="delete">
+          <button type="submit" class="cart-item__remove">{{ 'cart.remove' | t }}</button>
+        {%- endform -%}
+      </div>
+    {%- endfor -%}
+  {%- endpaginate -%}
+  {%- form 'customer_address', customer.new_address, class: 'form' -%}
+    <p class="footer__ttl" style="margin-top:var(--s4)">{{ 'customer.add_address' | t }}</p>
+    <label>{{ 'customer.last_name' | t }}<input class="field-input" name="address[last_name]"></label>
+    <label>{{ 'customer.first_name' | t }}<input class="field-input" name="address[first_name]"></label>
+    <label>{{ 'customer.zip' | t }}<input class="field-input" name="address[zip]" autocomplete="postal-code"></label>
+    <label>{{ 'customer.province' | t }}<input class="field-input" name="address[province]"></label>
+    <label>{{ 'customer.city' | t }}<input class="field-input" name="address[city]"></label>
+    <label>{{ 'customer.address1' | t }}<input class="field-input" name="address[address1]"></label>
+    <label>{{ 'customer.address2' | t }}<input class="field-input" name="address[address2]"></label>
+    <label>{{ 'contact.phone' | t }}<input class="field-input" name="address[phone]" type="tel"></label>
+    <input type="hidden" name="address[country]" value="Japan">
+    <button class="btn btn--block" type="submit">{{ 'customer.add_address' | t }}</button>
+  {%- endform -%}
+</div>
+{% schema %}
+{ "name": "Addresses", "settings": [] }
+{% endschema %}

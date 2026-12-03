@@ -1,0 +1,27 @@
+<div class="page-width">
+  <h1 class="page-ttl">{{ 'customer.login' | t }}</h1>
+  {%- form 'customer_login', class: 'form' -%}
+    {%- if form.errors -%}<div class="form-msg form-msg--error">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <label>{{ 'contact.email' | t }}<input class="field-input" type="email" name="customer[email]" autocomplete="email" required></label>
+    {%- if form.password_needed -%}
+      <label>{{ 'customer.password' | t }}<input class="field-input" type="password" name="customer[password]" autocomplete="current-password" required></label>
+      <a href="#recover" style="font-size:12px;text-decoration:underline">{{ 'customer.forgot' | t }}</a>
+    {%- endif -%}
+    <button class="btn btn--block" type="submit">{{ 'customer.login' | t }}</button>
+    <a class="btn btn--outline btn--block" href="{{ routes.account_register_url }}">{{ 'customer.register' | t }}</a>
+  {%- endform -%}
+  <div id="recover">
+    {%- form 'recover_customer_password', class: 'form' -%}
+      <p class="footer__ttl">{{ 'customer.reset' | t }}</p>
+      {%- if form.posted_successfully? -%}<p class="form-msg">{{ 'customer.reset_sent' | t }}</p>{%- endif -%}
+      <label>{{ 'contact.email' | t }}<input class="field-input" type="email" name="email" autocomplete="email" required></label>
+      <button class="btn btn--outline btn--block" type="submit">{{ 'contact.submit' | t }}</button>
+    {%- endform -%}
+  </div>
+  {%- if shop.checkout.guest_login -%}
+    {%- form 'guest_login', class: 'form' -%}<button class="btn btn--outline btn--block" type="submit">{{ 'customer.guest' | t }}</button>{%- endform -%}
+  {%- endif -%}
+</div>
+{% schema %}
+{ "name": "Login", "settings": [] }
+{% endschema %}

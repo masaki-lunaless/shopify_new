@@ -1,0 +1,14 @@
+<div class="page-width" style="padding-bottom:var(--s6)">
+  <h1 class="page-ttl">{{ 'collections.all' | t }}</h1>
+  <div class="cat-grid cat-grid--square" style="--cols: 4">
+    {%- for collection in collections -%}
+      <a class="cat-grid__item" href="{{ collection.url }}">
+        <span class="cat-grid__media">{%- if collection.featured_image -%}{{ collection.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', alt: collection.title }}{%- else -%}{{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}{%- endif -%}</span>
+        <span class="cat-grid__name">{{ collection.title }}</span>
+      </a>
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{ "name": "Collections list", "settings": [] }
+{% endschema %}

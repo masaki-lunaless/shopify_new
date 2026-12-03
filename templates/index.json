@@ -1,0 +1,123 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-slider",
+      "blocks": {
+        "s1": { "type": "slide", "settings": { "title": "PRE-OWNED LUXURY", "text": "全て一点物。新着商品を毎日入荷中" } },
+        "s2": { "type": "slide", "settings": { "title": "BUYING SERVICE", "text": "ブランド品の買取はお気軽にご相談ください" } }
+      },
+      "block_order": ["s1", "s2"],
+      "settings": { "autoplay": true, "speed": 5, "ratio": "16 / 7", "ratio_sp": "4 / 5" }
+    },
+    "new_items": {
+      "type": "product-carousel",
+      "settings": { "title": "NEW ITEMS", "lead": "すべて一点物 / 新着商品を毎日入荷中", "limit": 12, "layout": "carousel", "columns": 4, "background": "none", "view_all_label": "VIEW ALL" }
+    },
+    "price_down": {
+      "type": "product-carousel",
+      "settings": { "title": "PRICE DOWN", "lead": "― 新しい価格で出会う、注目のアイテム ―", "limit": 12, "layout": "carousel", "columns": 4, "background": "tone", "view_all_label": "VIEW ALL" }
+    },
+    "time_limited": {
+      "type": "product-carousel",
+      "settings": { "title": "TIME LIMITED", "lead": "期間限定販売アイテム", "limit": 12, "layout": "carousel", "columns": 4, "background": "none", "view_all_label": "VIEW ALL" }
+    },
+    "great_values": {
+      "type": "product-carousel",
+      "settings": { "title": "GREAT VALUES", "lead": "10万円未満のアイテム特集", "limit": 8, "layout": "grid", "columns": 4, "background": "none", "view_all_label": "VIEW ALL" }
+    },
+    "ranking": {
+      "type": "product-ranking",
+      "blocks": {
+        "r1": { "type": "ranking", "settings": { "label": "バッグ" } },
+        "r2": { "type": "ranking", "settings": { "label": "時計" } }
+      },
+      "block_order": ["r1", "r2"],
+      "settings": { "title": "WEEKLY RANKING", "lead": "週間ランキング", "limit": 10 }
+    },
+    "brands": {
+      "type": "brand-grid",
+      "blocks": {
+        "b1": { "type": "brand", "settings": { "name": "HERMES", "name_ja": "エルメス" } },
+        "b2": { "type": "brand", "settings": { "name": "LOUIS VUITTON", "name_ja": "ルイ・ヴィトン" } },
+        "b3": { "type": "brand", "settings": { "name": "CHANEL", "name_ja": "シャネル" } },
+        "b4": { "type": "brand", "settings": { "name": "PRADA", "name_ja": "プラダ" } },
+        "b5": { "type": "brand", "settings": { "name": "DIOR", "name_ja": "ディオール" } },
+        "b6": { "type": "brand", "settings": { "name": "GUCCI", "name_ja": "グッチ" } },
+        "b7": { "type": "brand", "settings": { "name": "ROLEX", "name_ja": "ロレックス" } },
+        "b8": { "type": "brand", "settings": { "name": "CARTIER", "name_ja": "カルティエ" } },
+        "b9": { "type": "brand", "settings": { "name": "CELINE", "name_ja": "セリーヌ" } },
+        "b10": { "type": "brand", "settings": { "name": "BOTTEGA VENETA", "name_ja": "ボッテガ・ヴェネタ" } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10"],
+      "settings": { "title": "FEATURE BRANDS", "lead": "取扱いブランド", "columns": 5, "view_all_label": "ALL BRANDS" }
+    },
+    "categories": {
+      "type": "category-grid",
+      "blocks": {
+        "c1": { "type": "category", "settings": { "name": "バッグ", "name_en": "BAG" } },
+        "c2": { "type": "category", "settings": { "name": "財布・小物", "name_en": "WALLET" } },
+        "c3": { "type": "category", "settings": { "name": "時計", "name_en": "WATCH" } },
+        "c4": { "type": "category", "settings": { "name": "ジュエリー", "name_en": "JEWELRY" } },
+        "c5": { "type": "category", "settings": { "name": "アパレル", "name_en": "APPAREL" } },
+        "c6": { "type": "category", "settings": { "name": "シューズ", "name_en": "SHOES" } },
+        "c7": { "type": "category", "settings": { "name": "ファッション雑貨", "name_en": "ACCESSORIES" } },
+        "c8": { "type": "category", "settings": { "name": "ネクタイ・カフス", "name_en": "TIE & CUFFS" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"],
+      "settings": { "title": "CATEGORY", "lead": "カテゴリから探す", "columns": 4, "shape": "circle", "tone": true, "view_all_label": "VIEW ALL" }
+    },
+    "intro": {
+      "type": "intro-text",
+      "settings": { "title": "Luxury Brand Online Store", "overlay": 35 }
+    },
+    "services": {
+      "type": "banner-grid",
+      "blocks": {
+        "v1": { "type": "banner", "settings": { "title_en": "STORE PICKUP", "title": "店舗取り寄せ" } },
+        "v2": { "type": "banner", "settings": { "title_en": "BUYING", "title": "ブランド買取" } }
+      },
+      "block_order": ["v1", "v2"],
+      "settings": { "title": "SERVICES", "lead": "サービス", "columns": 2 }
+    },
+    "brand_blog": {
+      "type": "blog-posts",
+      "settings": { "title": "BRAND BLOG", "lead": "ブランドブログ", "style": "grid", "columns": 4, "limit": 4, "view_all_label": "VIEW ALL" }
+    },
+    "shops": {
+      "type": "shop-list",
+      "blocks": {
+        "sh1": { "type": "shop", "settings": { "name": "OMOTESANDO" } },
+        "sh2": { "type": "shop", "settings": { "name": "GINZA" } },
+        "sh3": { "type": "shop", "settings": { "name": "SHINSAIBASHI" } }
+      },
+      "block_order": ["sh1", "sh2", "sh3"],
+      "settings": { "title": "SHOP", "lead": "店舗一覧", "columns": 3, "tone": true }
+    },
+    "news": {
+      "type": "blog-posts",
+      "settings": { "title": "NEWS", "lead": "お知らせ", "style": "list", "limit": 5, "view_all_label": "VIEW ALL" }
+    },
+    "reviews": {
+      "type": "reviews",
+      "blocks": {
+        "rv1": { "type": "review", "settings": { "rating": 5, "meta": "30代 女性 / バッグ購入" } },
+        "rv2": { "type": "review", "settings": { "rating": 5, "meta": "40代 男性 / 時計購入" } },
+        "rv3": { "type": "review", "settings": { "rating": 4, "meta": "20代 女性 / 財布購入" } }
+      },
+      "block_order": ["rv1", "rv2", "rv3"],
+      "settings": { "title": "USER REVIEWS", "lead": "お客様の声", "columns": 3, "view_all_label": "VIEW ALL" }
+    },
+    "features": {
+      "type": "features",
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "icon": "shield", "title": "安心の品質", "text": "経験豊富な鑑定士が一点ずつ真贋・状態を確認しています。" } },
+        "f2": { "type": "feature", "settings": { "icon": "card", "title": "ショッピングローン", "text": "クレジットカードがなくても分割払いが可能です。" } },
+        "f3": { "type": "feature", "settings": { "icon": "truck", "title": "送料無料", "text": "オンラインストアの商品はすべて送料無料でお届けします。" } },
+        "f4": { "type": "feature", "settings": { "icon": "store", "title": "店舗取り寄せ", "text": "気になる商品は店舗に取り寄せて実物をご確認いただけます。" } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4"],
+      "settings": { "title": "ONLINE STORE SERVICE", "columns": 4 }
+    }
+  },
+  "order": ["hero", "new_items", "price_down", "time_limited", "great_values", "ranking", "brands", "categories", "intro", "services", "brand_blog", "shops", "news", "reviews", "features"]
+}

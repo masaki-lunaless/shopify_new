@@ -1,0 +1,19 @@
+<div class="page-width article">
+  <h1 class="page-ttl">{{ 'customer.order' | t }} {{ order.name }}</h1>
+  <p class="article__meta">{{ order.created_at | date: '%Y.%m.%d %H:%M' }} / {{ order.financial_status_label }} / {{ order.fulfillment_status_label }}</p>
+  <table class="spec">
+    <tbody>
+      {%- for item in order.line_items -%}
+        <tr><th>{{ item.title }} × {{ item.quantity }}</th><td>{{ item.final_line_price | money_without_trailing_zeros }}</td></tr>
+      {%- endfor -%}
+      <tr><th>{{ 'cart.subtotal' | t }}</th><td>{{ order.line_items_subtotal_price | money_without_trailing_zeros }}</td></tr>
+      {%- for line in order.shipping_methods -%}<tr><th>{{ line.title }}</th><td>{{ line.price | money_without_trailing_zeros }}</td></tr>{%- endfor -%}
+      <tr><th>{{ 'cart.total' | t }}</th><td>{{ order.total_price | money_without_trailing_zeros }}</td></tr>
+    </tbody>
+  </table>
+  {%- if order.shipping_address -%}<div class="rte" style="margin-top:var(--s3)">{{ order.shipping_address | format_address }}</div>{%- endif -%}
+  <div class="sec-foot"><a class="btn btn--view" href="{{ routes.account_url }}">BACK</a></div>
+</div>
+{% schema %}
+{ "name": "Order", "settings": [] }
+{% endschema %}

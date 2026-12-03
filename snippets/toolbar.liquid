@@ -1,0 +1,14 @@
+<div class="toolbar">
+  <button type="button" class="toolbar__filter-btn" data-facets-open>{% render 'icon', name: 'filter', class: 'icon--sm' %}{{ 'collections.filter' | t }}</button>
+  {%- assign total = results.products_count | default: results.results_count | default: 0 -%}
+  <span>{{ 'collections.count' | t: count: total }}</span>
+  <label>
+    <span class="visually-hidden">{{ 'collections.sort' | t }}</span>
+    {%- assign current_sort = sort_by | default: default_sort -%}
+    <select data-sort aria-label="{{ 'collections.sort' | t }}">
+      {%- for option in results.sort_options -%}
+        <option value="{{ option.value | escape }}"{% if option.value == current_sort %} selected{% endif %}>{{ option.name | escape }}</option>
+      {%- endfor -%}
+    </select>
+  </label>
+</div>

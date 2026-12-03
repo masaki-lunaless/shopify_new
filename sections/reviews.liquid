@@ -1,0 +1,42 @@
+<section class="section section--tone">
+  <div class="page-width reveal">
+    {% render 'sec-head', title: section.settings.title, lead: section.settings.lead %}
+    <div class="review-grid" style="--cols: {{ section.settings.columns }}">
+      {%- for block in section.blocks -%}
+        <div class="review" {{ block.shopify_attributes }}>
+          <span class="review__stars" aria-label="{{ block.settings.rating }} / 5">
+            {%- for i in (1..5) -%}{% if i <= block.settings.rating %}★{% else %}☆{% endif %}{%- endfor -%}
+          </span>
+          <div class="review__txt">{{ block.settings.text }}</div>
+          <span class="review__meta">{{ block.settings.meta }}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+    {% render 'view-all', url: section.settings.view_all_url, label: section.settings.view_all_label %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "USER REVIEWS" },
+    { "type": "text", "id": "lead", "label": "Lead", "default": "お客様の声" },
+    { "type": "range", "id": "columns", "label": "Columns (PC)", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "text", "id": "view_all_label", "label": "View all label", "default": "VIEW ALL" },
+    { "type": "url", "id": "view_all_url", "label": "View all link" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "rating", "label": "Rating", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>写真の通りの状態で、梱包も丁寧でした。また利用したいです。</p>" },
+        { "type": "text", "id": "meta", "label": "Meta (age / item)", "default": "30代 女性 / バッグ購入" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Reviews", "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }] }]
+}
+{% endschema %}

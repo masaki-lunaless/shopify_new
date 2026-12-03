@@ -1,0 +1,36 @@
+{%- comment -%}
+  Renders price + reuse-style "price drop" note.
+  - product: product object (required)
+  - variant: optional variant
+  - show_drop: boolean (default true)
+  Price drop logic:
+    1. metafield product.metafields.custom.price_drop_note (single line text) wins if present.
+    2. otherwise compare_at_price > price → "{date}の価格から{diff}DOWN↓"
+       date = product.metafields.custom.price_changed_at (date) if present.
+{%- endcomment -%}
+{%- liquid
+  assign target = variant | default: product.selected_or_first_available_variant
+  assign price = target.price | default: product.price
+  assign compare = target.compare_at_price | default: 0
+  assign drop_note = product.metafields.custom.price_drop_note.value
+  assign changed_at = product.metafields.custom.price_changed_at.value
+-%}
+<span class="price" data-price data-tax="{% if settings.show_tax_label %}{{ 'products.tax_included' | t }}{% endif %}">
+  {{- price | money_without_trailing_zeros -}}
+  {%- if settings.show_tax_label -%}<small>{{ 'products.tax_included' | t }}</small>{%- endif -%}
+</span>
+{%- if show_drop != false -%}
+  {%- if drop_note != blank -%}
+    <span class="price-drop">{{ drop_note }}</span>
+  {%- elsif compare > price -%}
+    {%- assign diff = compare | minus: price | money_without_trailing_zeros -%}
+    <span class="price-drop">
+      {%- if changed_at != blank -%}
+        {%- assign changed_label = changed_at | date: '%-m/%-d' -%}
+        {{ 'products.price_drop_from_date' | t: date: changed_label, amount: diff }}
+      {%- else -%}
+        {{ 'products.price_drop' | t: amount: diff }}
+      {%- endif -%}
+    </span>
+  {%- endif -%}
+{%- endif -%}

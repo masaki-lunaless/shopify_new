@@ -1,0 +1,38 @@
+<div class="page-width">
+  <h1 class="page-ttl">{{ page.title }}</h1>
+  {%- if page.content != blank -%}<div class="rte article" style="padding-bottom:var(--s4)">{{ page.content }}</div>{%- endif -%}
+  {%- form 'contact', class: 'form' -%}
+    {%- if form.posted_successfully? -%}<p class="form-msg">{{ 'contact.success' | t }}</p>{%- endif -%}
+    {%- if form.errors -%}<div class="form-msg form-msg--error">{{ form.errors | default_errors }}</div>{%- endif -%}
+    {%- if section.settings.show_type -%}
+      <label>{{ 'contact.type' | t }}
+        <select class="field-input" name="contact[種別]">
+          {%- assign types = section.settings.types | split: ',' -%}
+          {%- for t in types -%}<option>{{ t | strip }}</option>{%- endfor -%}
+        </select>
+      </label>
+    {%- endif -%}
+    <label>{{ 'contact.name' | t }}<input class="field-input" type="text" name="contact[name]" required value="{{ form.name }}"></label>
+    <label>{{ 'contact.email' | t }}<input class="field-input" type="email" name="contact[email]" required value="{{ form.email }}"></label>
+    <label>{{ 'contact.phone' | t }}<input class="field-input" type="tel" name="contact[phone]" value="{{ form.phone }}"></label>
+    <label>{{ 'contact.item' | t }}<input class="field-input" type="text" name="contact[商品]" value="" data-item-field></label>
+    <label>{{ 'contact.body' | t }}<textarea class="field-input" name="contact[body]" required>{{ form.body }}</textarea></label>
+    <button class="btn btn--block" type="submit">{{ 'contact.submit' | t }}</button>
+  {%- endform -%}
+</div>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('item');
+    var f = document.querySelector('[data-item-field]');
+    if (p && f) f.value = location.origin + '/products/' + p;
+  })();
+</script>
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    { "type": "checkbox", "id": "show_type", "label": "Show inquiry type", "default": true },
+    { "type": "text", "id": "types", "label": "Inquiry types (comma separated)", "default": "商品について,店舗取り寄せ,買取について,その他" }
+  ]
+}
+{% endschema %}

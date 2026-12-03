@@ -1,0 +1,94 @@
+<footer class="site-footer">
+  <div class="page-width">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="{{ routes.root_url }}">
+          {%- if section.settings.logo -%}
+            {{ section.settings.logo | image_url: width: 400 | image_tag: alt: shop.name, style: 'width:auto;max-height:32px' }}
+          {%- else -%}
+            <span class="header__logo-text" style="font-size:20px">{{ shop.name }}</span>
+          {%- endif -%}
+        </a>
+        {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
+        {%- liquid
+          assign sns = 'instagram,x,line,youtube,tiktok,facebook' | split: ','
+        -%}
+        <div class="footer__sns">
+          {%- for s in sns -%}
+            {%- assign key = 'social_' | append: s -%}
+            {%- if settings[key] != blank -%}
+              <a href="{{ settings[key] }}" target="_blank" rel="noopener" aria-label="{{ s }}">{% render 'icon', name: s %}</a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {%- if section.settings.show_newsletter -%}
+          {%- form 'customer', class: 'footer__newsletter' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <p class="footer__ttl" style="margin:8px 0">Newsletter</p>
+            {%- if form.posted_successfully? -%}<p class="form-msg">{{ 'newsletter.success' | t }}</p>{%- endif -%}
+            <div class="footer__news">
+              <input class="field-input" type="email" name="contact[email]" required placeholder="{{ 'newsletter.placeholder' | t }}" aria-label="{{ 'newsletter.placeholder' | t }}">
+              <button class="btn" type="submit">{{ 'newsletter.submit' | t }}</button>
+            </div>
+          {%- endform -%}
+        {%- endif -%}
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- assign menu = linklists[block.settings.menu] -%}
+        <div class="footer__col" {{ block.shopify_attributes }}>
+          <details class="acc footer__acc" data-footer-acc open>
+            <summary class="footer__ttl">{{ block.settings.title | default: menu.title }}</summary>
+            <div>
+              {%- for link in menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+            </div>
+          </details>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__legal">
+        {%- for link in linklists[section.settings.legal_menu].links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+      </div>
+      {%- if section.settings.show_payment -%}
+        <div class="footer__pay">
+          {%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag }}{%- endfor -%}
+        </div>
+      {%- endif -%}
+      <small>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</small>
+    </div>
+  </div>
+</footer>
+<script>
+  /* footer accordion: closed on SP, open on PC */
+  (function () {
+    var mq = window.matchMedia('(max-width: 749px)');
+    var set = function () { document.querySelectorAll('[data-footer-acc]').forEach(function (d) { d.open = !mq.matches; }); };
+    set(); mq.addEventListener && mq.addEventListener('change', set);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Footer",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "世界中から集めた希少なブランドアイテムと、厳選されたプレオウンドアイテムを取り揃えています。" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter form", "default": true },
+    { "type": "link_list", "id": "legal_menu", "label": "Legal menu (privacy, terms, 特商法)" },
+    { "type": "checkbox", "id": "show_payment", "label": "Show payment icons", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu column",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    }
+  ]
+}
+{% endschema %}

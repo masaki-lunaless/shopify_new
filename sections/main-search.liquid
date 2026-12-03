@@ -1,0 +1,48 @@
+{%- paginate search.results by section.settings.per_page -%}
+<div class="page-width">
+  <h1 class="page-ttl">{{ 'search.title' | t }}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="form" style="max-width:640px;margin-bottom:var(--s4)">
+    <input type="hidden" name="type" value="product">
+    <div style="display:flex;gap:8px">
+      <input class="field-input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}" aria-label="{{ 'search.placeholder' | t }}">
+      <button class="btn" type="submit">{{ 'header.search' | t }}</button>
+    </div>
+  </form>
+
+  {%- if search.performed -%}
+    <p style="text-align:center;font-size:13px;margin-bottom:var(--s3)">{{ 'search.results_for' | t: terms: search.terms, count: search.results_count }}</p>
+    <div class="coll">
+      {% render 'facets', results: search, sort_by: search.sort_by, default_sort: search.default_sort_by, url: routes.search_url, terms: search.terms %}
+      <div>
+        {% render 'toolbar', results: search, sort_by: search.sort_by, default_sort: search.default_sort_by %}
+        {%- assign clear = routes.search_url | append: '?type=product&q=' | append: search.terms -%}
+        {% render 'active-filters', results: search, clear_url: clear %}
+        {%- if search.results_count > 0 -%}
+          <div class="product-grid" style="--cols: {{ section.settings.columns }}">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}
+                {% render 'product-card', product: item %}
+              {%- else -%}
+                <a class="post" href="{{ item.url }}"><span class="post__ttl">{{ item.title }}</span></a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- else -%}
+          <div class="empty"><p>{{ 'search.no_results' | t }}</p></div>
+        {%- endif -%}
+        {% render 'pagination', paginate: paginate %}
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Search results",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Results per page", "min": 12, "max": 48, "step": 4, "default": 40 },
+    { "type": "range", "id": "columns", "label": "Columns (PC)", "min": 3, "max": 5, "step": 1, "default": 4 }
+  ]
+}
+{% endschema %}

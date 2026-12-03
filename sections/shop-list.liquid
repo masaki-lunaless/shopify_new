@@ -1,0 +1,52 @@
+<section class="section{% if section.settings.tone %} section--tone{% else %} section--plain{% endif %}">
+  <div class="page-width reveal">
+    {% render 'sec-head', title: section.settings.title, lead: section.settings.lead %}
+    <div class="shop-grid" style="--cols: {{ section.settings.columns }}">
+      {%- for block in section.blocks -%}
+        <div class="shop" {{ block.shopify_attributes }}>
+          <div class="shop__media">
+            {%- if block.settings.image -%}
+              {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width: 990px) 33vw, 100vw', alt: block.settings.name }}
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+          <p class="shop__name">{{ block.settings.name }}</p>
+          <div class="shop__info">{{ block.settings.info }}</div>
+          <div class="shop__links">
+            {%- if block.settings.map_url != blank -%}<a href="{{ block.settings.map_url }}" target="_blank" rel="noopener">Google Map</a>{%- endif -%}
+            {%- if block.settings.detail_url != blank -%}<a href="{{ block.settings.detail_url }}">{{ 'shop.detail' | t }}</a>{%- endif -%}
+            {%- if block.settings.tel != blank -%}<a href="tel:{{ block.settings.tel | remove: '-' }}">TEL {{ block.settings.tel }}</a>{%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop list",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "SHOP" },
+    { "type": "text", "id": "lead", "label": "Lead", "default": "店舗一覧" },
+    { "type": "range", "id": "columns", "label": "Columns (PC)", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "checkbox", "id": "tone", "label": "Light tone background", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "shop",
+      "name": "Shop",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "name", "label": "Shop name", "default": "SHOP NAME" },
+        { "type": "richtext", "id": "info", "label": "Info", "default": "<p>東京都〇〇区〇〇 1-2-3<br>11:00 - 20:00</p>" },
+        { "type": "text", "id": "tel", "label": "TEL" },
+        { "type": "url", "id": "map_url", "label": "Map URL" },
+        { "type": "url", "id": "detail_url", "label": "Detail page" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Shop list", "blocks": [{ "type": "shop" }, { "type": "shop" }, { "type": "shop" }] }]
+}
+{% endschema %}

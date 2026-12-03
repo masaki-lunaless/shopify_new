@@ -1,0 +1,27 @@
+<section class="section intro{% if section.settings.image %} intro--image{% else %} section--dark{% endif %}" style="--overlay: {{ section.settings.overlay | divided_by: 100.0 }}">
+  {%- if section.settings.image -%}
+    <div class="intro__bg">{{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '750, 1200, 1600, 2000', sizes: '100vw', alt: '' }}</div>
+  {%- endif -%}
+  <div class="page-width reveal">
+    {%- if section.settings.title != blank -%}<h2 class="intro__ttl">{{ section.settings.title }}</h2>{%- endif -%}
+    <div class="intro__txt">{{ section.settings.text }}</div>
+    {%- if section.settings.button_label != blank -%}
+      <div class="sec-foot"><a class="btn btn--view" href="{{ section.settings.button_link }}"{% if section.settings.image %} style="color:#fff;border-color:#fff"{% endif %}>{{ section.settings.button_label }}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Intro text",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Luxury Brand Online Store" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>世界中から集めた希少価値の高いブランドアイテムと、<br>厳選されたデザイナーズブランドの上質なプレオウンドアイテムを<br>多数取り揃えております。</p>" },
+    { "type": "image_picker", "id": "image", "label": "Background image (optional)" },
+    { "type": "range", "id": "overlay", "label": "Image overlay", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 35 },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Intro text" }]
+}
+{% endschema %}

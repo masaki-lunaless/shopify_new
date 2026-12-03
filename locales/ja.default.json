@@ -1,0 +1,109 @@
+{
+  "general": {
+    "home": "ホーム",
+    "page": "{{ page }}ページ",
+    "close": "閉じる",
+    "previous": "前へ",
+    "next": "次へ",
+    "not_found": "お探しのページは見つかりませんでした。",
+    "back_home": "トップへ戻る"
+  },
+  "accessibility": { "skip_to_content": "コンテンツへスキップ" },
+  "header": {
+    "menu": "メニュー",
+    "search": "検索",
+    "account": "マイページ",
+    "cart": "カート",
+    "view_all": "すべて見る",
+    "view_all_of": "{{ title }}をすべて見る"
+  },
+  "newsletter": { "placeholder": "メールアドレス", "submit": "登録", "success": "ご登録ありがとうございます。" },
+  "products": {
+    "tax_included": "(税込)",
+    "price_drop": "前回価格から{{ amount }} DOWN↓",
+    "price_drop_from_date": "{{ date }}の価格から{{ amount }} DOWN↓",
+    "favorite": "お気に入り",
+    "favorites": "お気に入り",
+    "favorites_empty": "お気に入りに登録された商品はありません。",
+    "add_to_cart": "カートに入れる",
+    "sold_out": "SOLD OUT",
+    "sku": "管理番号",
+    "rank_guide": "ランクについて",
+    "one_of_a_kind": "一点物・在庫限り",
+    "description": "商品説明",
+    "spec": {
+      "brand": "ブランド",
+      "model": "モデル",
+      "model_number": "型番",
+      "material": "素材",
+      "color": "カラー",
+      "size": "サイズ",
+      "accessories": "付属品",
+      "serial_note": "シリアル・刻印",
+      "condition": "状態ランク"
+    }
+  },
+  "collections": {
+    "count": "{{ count }}件",
+    "empty": "該当する商品がありません。",
+    "filter": "絞り込み",
+    "sort": "並び替え",
+    "apply": "この条件で検索",
+    "clear": "条件をクリア",
+    "all": "すべてのカテゴリ"
+  },
+  "search": {
+    "title": "SEARCH",
+    "placeholder": "ブランド名・商品名・型番で検索",
+    "results_for": "「{{ terms }}」の検索結果 {{ count }}件",
+    "no_results": "該当する商品が見つかりませんでした。"
+  },
+  "cart": {
+    "title": "CART",
+    "empty": "カートに商品はありません。",
+    "continue": "買い物を続ける",
+    "remove": "削除",
+    "quantity": "数量",
+    "subtotal": "小計",
+    "total": "合計",
+    "note": "備考",
+    "note_tax": "送料・手数料は購入手続き画面で計算されます。",
+    "checkout": "ご購入手続きへ"
+  },
+  "contact": {
+    "type": "お問い合わせ種別",
+    "name": "お名前",
+    "email": "メールアドレス",
+    "phone": "電話番号",
+    "item": "対象商品URL",
+    "body": "お問い合わせ内容",
+    "submit": "送信する",
+    "success": "お問い合わせありがとうございます。担当者よりご連絡いたします。"
+  },
+  "shop": { "detail": "店舗詳細" },
+  "customer": {
+    "login": "ログイン",
+    "register": "新規会員登録",
+    "account": "マイページ",
+    "logout": "ログアウト",
+    "password": "パスワード",
+    "password_confirm": "パスワード（確認）",
+    "forgot": "パスワードをお忘れの方",
+    "reset": "パスワード再設定",
+    "reset_sent": "再設定用のメールを送信しました。",
+    "guest": "ゲストとして続ける",
+    "first_name": "名",
+    "last_name": "姓",
+    "addresses": "お届け先",
+    "add_address": "お届け先を追加",
+    "order": "注文",
+    "date": "日付",
+    "status": "状況",
+    "no_orders": "注文履歴はありません。",
+    "zip": "郵便番号",
+    "province": "都道府県",
+    "city": "市区町村",
+    "address1": "番地",
+    "address2": "建物名・部屋番号"
+  }
+}

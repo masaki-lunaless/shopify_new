@@ -1,0 +1,8 @@
+<div class="page-width" data-favorites-page>
+  <h1 class="page-ttl">{{ page.title | default: 'FAVORITES' }}</h1>
+  <p class="empty" data-fav-empty hidden>{{ 'products.favorites_empty' | t }}</p>
+  <div class="product-grid" style="--cols: 4; padding-bottom: var(--s6)"></div>
+</div>
+{% schema %}
+{ "name": "Favorites", "settings": [] }
+{% endschema %}

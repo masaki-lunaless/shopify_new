@@ -1,0 +1,17 @@
+{%- capture pills -%}
+  {%- for filter in results.filters -%}
+    {%- for value in filter.active_values -%}
+      <a href="{{ value.url_to_remove }}">{{ filter.label }}: {{ value.label }}</a>
+    {%- endfor -%}
+    {%- if filter.type == 'price_range' -%}
+      {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+      <a href="{{ filter.url_to_remove }}">
+        {{ filter.min_value.value | default: 0 | money_without_trailing_zeros }} – {{ filter.max_value.value | default: filter.range_max | money_without_trailing_zeros }}
+      </a>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if pills != blank -%}
+  <div class="active-filters">{{ pills }}<a href="{{ clear_url }}" style="background:none;text-decoration:underline">{{ 'collections.clear' | t }}</a></div>
+{%- endif -%}

@@ -1,0 +1,66 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Reuse Luxe",
+    "theme_version": "1.0.0",
+    "theme_author": "Lunaless",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://shopify.dev/docs/storefronts/themes"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_text", "label": "Text", "default": "#000000" },
+      { "type": "color", "id": "color_bg", "label": "Background", "default": "#ffffff" },
+      { "type": "color", "id": "color_bg_light", "label": "Background (light tone)", "default": "#f1f1ee" },
+      { "type": "color", "id": "color_bg_tone", "label": "Background (beige / footer)", "default": "#e2e0dc" },
+      { "type": "color", "id": "color_primary", "label": "Accent", "default": "#bcaf8f" },
+      { "type": "color", "id": "color_primary_dark", "label": "Accent (dark)", "default": "#847a6a" },
+      { "type": "color", "id": "color_sale", "label": "Price drop / sale", "default": "#c01c24" },
+      { "type": "color", "id": "color_new", "label": "NEW badge", "default": "#648080" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      { "type": "font_picker", "id": "type_heading_font", "label": "Heading font (EN uppercase)", "default": "montserrat_n5" },
+      { "type": "font_picker", "id": "type_body_font", "label": "Body font", "default": "roboto_n4" }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      { "type": "range", "id": "page_width", "label": "Page width", "min": 1000, "max": 1600, "step": 20, "unit": "px", "default": 1280 },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+    ]
+  },
+  {
+    "name": "Product card",
+    "settings": [
+      { "type": "text", "id": "card_shop_label", "label": "Seller label (e.g. 公式)", "default": "公式" },
+      { "type": "checkbox", "id": "card_show_vendor", "label": "Show brand (vendor)", "default": true },
+      { "type": "checkbox", "id": "card_show_condition", "label": "Show condition rank badge", "default": true, "info": "Product metafield custom.condition_rank" },
+      { "type": "checkbox", "id": "card_hover_image", "label": "Show second image on hover", "default": true },
+      { "type": "range", "id": "card_new_days", "label": "NEW badge period", "min": 0, "max": 30, "step": 1, "unit": "d", "default": 7 },
+      { "type": "checkbox", "id": "show_tax_label", "label": "Show (税込) label", "default": true }
+    ]
+  },
+  {
+    "name": "Favorites",
+    "settings": [
+      { "type": "checkbox", "id": "enable_favorites", "label": "Enable favorites (stored in browser)", "default": true },
+      { "type": "page", "id": "favorites_page", "label": "Favorites page", "info": "Create a page using template 'page.favorites'" }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "url", "id": "social_instagram", "label": "Instagram" },
+      { "type": "url", "id": "social_x", "label": "X" },
+      { "type": "url", "id": "social_line", "label": "LINE" },
+      { "type": "url", "id": "social_youtube", "label": "YouTube" },
+      { "type": "url", "id": "social_tiktok", "label": "TikTok" },
+      { "type": "url", "id": "social_facebook", "label": "Facebook" }
+    ]
+  }
+]

@@ -1,0 +1,117 @@
+{
+  "general": {
+    "home": "Home",
+    "page": "Page {{ page }}",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "not_found": "Page not found.",
+    "back_home": "Back to home"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  },
+  "header": {
+    "menu": "Menu",
+    "search": "Search",
+    "account": "Account",
+    "cart": "Cart",
+    "view_all": "View all",
+    "view_all_of": "View all {{ title }}"
+  },
+  "newsletter": {
+    "placeholder": "Email",
+    "submit": "Subscribe",
+    "success": "Thanks for subscribing."
+  },
+  "products": {
+    "tax_included": "(tax incl.)",
+    "price_drop": "{{ amount }} off the previous price",
+    "price_drop_from_date": "{{ amount }} off since {{ date }}",
+    "favorite": "Favorite",
+    "favorites": "Favorites",
+    "favorites_empty": "No favorites yet.",
+    "add_to_cart": "Add to cart",
+    "sold_out": "SOLD OUT",
+    "sku": "Item No.",
+    "rank_guide": "About ranks",
+    "one_of_a_kind": "One of a kind",
+    "description": "Description",
+    "spec": {
+      "brand": "Brand",
+      "model": "Model",
+      "model_number": "Ref.",
+      "material": "Material",
+      "color": "Color",
+      "size": "Size",
+      "accessories": "Accessories",
+      "serial_note": "Serial / stamp",
+      "condition": "Condition"
+    }
+  },
+  "collections": {
+    "count": "{{ count }} items",
+    "empty": "No products found.",
+    "filter": "Filter",
+    "sort": "Sort",
+    "apply": "Apply",
+    "clear": "Clear",
+    "all": "All categories"
+  },
+  "search": {
+    "title": "SEARCH",
+    "placeholder": "Search brand, item, ref.",
+    "results_for": "{{ count }} results for \"{{ terms }}\"",
+    "no_results": "No results."
+  },
+  "cart": {
+    "title": "CART",
+    "empty": "Your cart is empty.",
+    "continue": "Continue shopping",
+    "remove": "Remove",
+    "quantity": "Quantity",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "note": "Note",
+    "note_tax": "Shipping calculated at checkout.",
+    "checkout": "Checkout"
+  },
+  "contact": {
+    "type": "Inquiry type",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "item": "Item URL",
+    "body": "Message",
+    "submit": "Send",
+    "success": "Thanks for contacting us."
+  },
+  "shop": {
+    "detail": "Details"
+  },
+  "customer": {
+    "login": "Log in",
+    "register": "Create account",
+    "account": "Account",
+    "logout": "Log out",
+    "password": "Password",
+    "password_confirm": "Confirm password",
+    "forgot": "Forgot password?",
+    "reset": "Reset password",
+    "reset_sent": "Email sent.",
+    "guest": "Continue as guest",
+    "first_name": "First name",
+    "last_name": "Last name",
+    "addresses": "Addresses",
+    "add_address": "Add address",
+    "order": "Order",
+    "date": "Date",
+    "status": "Status",
+    "no_orders": "No orders yet.",
+    "zip": "ZIP",
+    "province": "Prefecture",
+    "city": "City",
+    "address1": "Address",
+    "address2": "Apartment, suite"
+  }
+}

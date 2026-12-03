@@ -1,0 +1,6 @@
+{%- if title != blank or lead != blank -%}
+  <div class="sec-head{% if align == 'left' %} sec-head--left{% endif %}">
+    {%- if title != blank -%}<h2 class="sec-head__ttl">{{ title }}</h2>{%- endif -%}
+    {%- if lead != blank -%}<p class="sec-head__lead">{{ lead }}</p>{%- endif -%}
+  </div>
+{%- endif -%}

@@ -1,0 +1,13 @@
+<div class="page-width">
+  {% render 'breadcrumb' %}
+  <article class="article">
+    <h1 class="page-ttl" style="padding-top:var(--s3)">{{ article.title }}</h1>
+    <p class="article__meta">{{ article.published_at | date: '%Y.%m.%d' }}{% if article.tags.size > 0 %} / {{ article.tags | join: ', ' }}{% endif %}</p>
+    {%- if article.image -%}<div class="article__media">{{ article.image | image_url: width: 1600 | image_tag: widths: '600, 900, 1200, 1600', sizes: '(min-width: 840px) 800px, 100vw', alt: article.title }}</div>{%- endif -%}
+    <div class="rte">{{ article.content }}</div>
+    <div class="sec-foot"><a class="btn btn--view" href="{{ blog.url }}">BACK TO LIST</a></div>
+  </article>
+</div>
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}
